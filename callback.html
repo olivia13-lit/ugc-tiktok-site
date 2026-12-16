@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UGC Publisher · 授权回调</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f1115;
+      color: #e8eaf0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    .box {
+      max-width: 460px;
+      width: 100%;
+      background: #171a21;
+      border: 1px solid #262b36;
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 3px solid #2a3040;
+      border-top-color: #fe2c55;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    p { color: #8b93a7; font-size: 14px; line-height: 1.6; margin: 8px 0; }
+    .btn {
+      display: inline-block;
+      margin: 10px 0 4px;
+      padding: 9px 20px;
+      border-radius: 9px;
+      background: #fe2c55;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .btn:hover { background: #ff5c7c; }
+    code { background: #232836; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+    .hint { font-size: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>正在返回本地控制台…</h1>
+    <p id="msg">如果页面没有自动跳转，请点击下面的按钮。</p>
+    <p><a id="link" class="btn" href="#">返回本地控制台</a></p>
+    <p class="hint">
+      本页面只负责把 TikTok 的授权结果转发到你电脑上的
+      <code>http://127.0.0.1:8787</code>，不会保存任何数据。
+      如果跳转失败，请确认本地控制台已经在运行（<code>start.bat</code>）。
+    </p>
+  </main>
+  <script>
+    (function () {
+      var qs = window.location.search || '';
+      var target = 'http://127.0.0.1:8787/oauth/callback' + qs;
+      document.getElementById('link').href = target;
+      if (!qs) {
+        document.getElementById('msg').textContent = '没有收到授权参数。请从本地控制台重新点击“添加账号”。';
+        return;
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
